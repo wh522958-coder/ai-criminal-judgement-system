@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     console.log(`[DEBUG] Final Key Prefix: ${finalApiKey.substring(0, 15)}...`);
     
     // 如果有异常，打印前15个字符的编码用于诊断
-    const charCodes = Array.from(finalApiKey.substring(0, 15)).map(c => c.charCodeAt(0)).join(",");
+    const charCodes = finalApiKey.substring(0, 15).split("").map((c: string) => c.charCodeAt(0)).join(",");
     console.log(`[DEBUG] Key CharCodes (first 15): ${charCodes}`);
     
     if (!finalApiKey || finalApiKey === "sk-or-xxxx") {

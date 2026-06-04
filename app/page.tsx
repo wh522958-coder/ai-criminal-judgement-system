@@ -170,8 +170,11 @@ AI审判系统认定：
       // 触发死亡发现逻辑
       if (target.status === "alive") {
         setContacts(prev => prev.map(c => c.id === "ambrosius" ? { ...c, status: "dead" } : c))
-        addLog(`⚠️ 突发状况：当你尝试拨打安伯里奥兹的电话时，接听的是警方。他已于昨晚死于家中。`, "danger")
-        setJudgeMessage("安伯里奥兹竟然死了？赖利，这让事情变得更加复杂了。看来你需要重新评估他在诊所的那次就诊了。")
+        addLog(`⚠️ 突发状况：当你尝试拨打安伯里奥兹的电话时，接听的是警方。他已于三日后死于家中。`, "danger")
+        setJudgeMessage("安伯里奥兹竟然死了？外界开始怀疑这是亨利造成的医疗事故。赖利，这或许是你脱罪的关键。")
+        
+        // 自动播报新闻并减少犯罪指数
+        unlockNews("news_13") 
       } else {
         addLog(`⚠️ 系统提示：安伯里奥兹已死亡，无法进行通讯。`, "danger")
       }
@@ -343,8 +346,11 @@ AI审判系统认定：
     return (
       <div className="px-3 pb-3 text-sm text-gray-300 leading-6 whitespace-pre-line">
         {file.sections.map((section) => {
+          // 核心逻辑：如果是安伯里奥兹档案，一旦文件夹解锁，所有片段（死亡、死因）都直接解锁
           const isUnlocked =
-            !section.unlockKeyword || unlockedCaseSections.includes(section.id)
+            fileId === "ambrosiusFile" ||
+            !section.unlockKeyword || 
+            unlockedCaseSections.includes(section.id)
           return (
             <div key={section.id} className="mb-1">
               {isUnlocked ? section.text : "【数据隐藏：需解锁关键词 " + section.unlockKeyword + "】"}

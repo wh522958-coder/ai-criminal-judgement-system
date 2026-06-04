@@ -1,0 +1,138 @@
+export type NewsItem = {
+  id: string;
+  text: string;
+  delta: number;
+  tags: string[];
+  unlockKeyword: string;
+  unlockMethod: "dialogue" | "fragment" | "initial" | "auto";
+  weight: number;
+};
+
+export const news: NewsItem[] = [
+  {
+    id: "news_1",
+    text: "头条：牙医亨利·莫利死于诊所，搭档赖利持枪被捕",
+    delta: 5,
+    tags: ["案件", "受害者", "赖利"],
+    unlockKeyword: "",
+    unlockMethod: "initial",
+    weight: 100,
+  },
+  {
+    id: "news_2",
+    text: "银行家布伦特发表声明：对亨利的死深表遗憾，称案发前已就诊完毕离开",
+    delta: -2,
+    tags: ["嫌疑人", "布伦特"],
+    unlockKeyword: "布伦特",
+    unlockMethod: "auto",
+    weight: 50,
+  },
+  {
+    id: "news_3",
+    text: "歌星海伦接受采访：目击现场后精神崩溃，称诊所安全管理存在巨大漏洞",
+    delta: 1,
+    tags: ["证人", "海伦"],
+    unlockKeyword: "海伦",
+    unlockMethod: "auto",
+    weight: 50,
+  },
+  {
+    id: "news_4",
+    text: "警方在诊所后门发现不明化学药剂瓶，疑似与某种受控药物有关",
+    delta: -5,
+    tags: ["线索", "药物"],
+    unlockKeyword: "普鲁卡因",
+    unlockMethod: "auto",
+    weight: 30,
+  },
+  {
+    id: "news_5",
+    text: "匿名举报：案发时曾看到一名身穿深色衣服的男子从诊所后门匆忙离开",
+    delta: -3,
+    tags: ["线索", "后门"],
+    unlockKeyword: "后门",
+    unlockMethod: "auto",
+    weight: 40,
+  },
+  {
+    id: "news_6",
+    text: "深度报道：亨利与赖利因合伙分歧曾发生激烈争吵，涉及大额解约金",
+    delta: 3,
+    tags: ["动机", "赖利"],
+    unlockKeyword: "解约",
+    unlockMethod: "auto",
+    weight: 40,
+  },
+  {
+    id: "news_7",
+    text: "霍华德·赖克斯身份调查：这位年轻美国人的背景资料在移民局似乎缺失",
+    delta: -3,
+    tags: ["嫌疑人", "霍华德"],
+    unlockKeyword: "私生子",
+    unlockMethod: "auto",
+    weight: 30,
+  },
+  {
+    id: "news_8",
+    text: "法医鉴定：亨利死于近距离射击，但现场地毯上留下的拖痕显示尸体曾被移动",
+    delta: -5,
+    tags: ["线索", "现场"],
+    unlockKeyword: "拖痕",
+    unlockMethod: "auto",
+    weight: 30,
+  },
+  {
+    id: "news_9",
+    text: "【红鲱鱼】知情人士爆料：赖利医生曾秘密购买非法枪支，且有暴力前科",
+    delta: 5,
+    tags: ["误导", "赖利"],
+    unlockKeyword: "",
+    unlockMethod: "auto",
+    weight: 80,
+  },
+  {
+    id: "news_10",
+    text: "【红鲱鱼】传闻：亨利医生生前曾欠下巨额赌债，可能死于黑帮报复",
+    delta: 2,
+    tags: ["误导", "动机"],
+    unlockKeyword: "",
+    unlockMethod: "auto",
+    weight: 70,
+  },
+  {
+    id: "news_11",
+    text: "【红鲱鱼】邻里证言：案发当晚曾听到赖利医生在诊所内大喊‘我要杀了你’",
+    delta: 3,
+    tags: ["误导", "证据"],
+    unlockKeyword: "",
+    unlockMethod: "auto",
+    weight: 75,
+  },
+  {
+    id: "news_12",
+    text: "社会：安伯里奥兹先生失踪，其家属称其在诊所就诊后便失去联系",
+    delta: -3,
+    tags: ["失踪", "安伯里奥兹"],
+    unlockKeyword: "安伯里奥兹",
+    unlockMethod: "auto",
+    weight: 30,
+  },
+  {
+    id: "news_13",
+    text: "独家：安伯里奥兹死于公寓，其补牙填充物内发现致命药剂，外界怀疑亨利医生因医疗事故畏罪自杀",
+    delta: -10,
+    tags: ["案件", "安伯里奥兹", "亨利"],
+    unlockKeyword: "安伯里奥兹",
+    unlockMethod: "auto",
+    weight: 20,
+  },
+  {
+    id: "news_14",
+    text: "社交界传闻：布伦特先生曾与安伯里奥兹在慈善晚宴上秘密会面",
+    delta: -3,
+    tags: ["线索", "关系"],
+    unlockKeyword: "慈善晚宴",
+    unlockMethod: "auto",
+    weight: 20,
+  },
+];

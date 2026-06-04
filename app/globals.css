@@ -1,26 +1,294 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #050B14;
+  --foreground: #ededed;
+  --cyan-primary: #06b6d4;
+  --cyan-dark: #083344;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 科技感背景扫描线 */
+.scanline {
+  width: 100%;
+  height: 2px;
+  z-index: 9999;
+  background: rgba(6, 182, 212, 0.1);
+  opacity: 0.3;
+  position: absolute;
+  top: 0;
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  will-change: transform; /* 开启硬件加速 */
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+/* CRT 屏幕微颤效果 */
+.crt-screen {
+  animation: crt-flicker 0.15s infinite;
+  position: relative;
+  will-change: opacity; /* 开启硬件加速 */
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.99; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+/* 数字网格背景 - 优化渲染性能 */
+.digital-grid {
+  background-image: 
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-attachment: fixed;
+}
+
+/* 故障效果文本 (Glitch) */
+.glitch-text {
+  position: relative;
+  text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+    0.025em 0.04em 0 #fffc00;
+  animation: glitch 725ms infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+  15% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+  16% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+  49% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+  50% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+  99% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+  100% { text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.04em 0 #fc00ff, -0.04em -0.05em 0 #fffc00; }
+}
+
+/* 装饰性科技边框 - 增强版 */
+.tech-border {
+  position: relative;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: rgba(11, 19, 35, 0.8);
+  box-shadow: inset 0 0 15px rgba(6, 182, 212, 0.05);
+}
+
+.tech-border::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 15px;
+  height: 15px;
+  border-top: 2px solid var(--cyan-primary);
+  border-left: 2px solid var(--cyan-primary);
+  filter: drop-shadow(0 0 5px var(--cyan-primary));
+}
+
+.tech-border::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 15px;
+  height: 15px;
+  border-bottom: 2px solid var(--cyan-primary);
+  border-right: 2px solid var(--cyan-primary);
+  filter: drop-shadow(0 0 5px var(--cyan-primary));
+}
+
+.tech-corner-tr {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--cyan-primary);
+  border-right: 2px solid var(--cyan-primary);
+  opacity: 0.6;
+}
+
+.tech-corner-bl {
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--cyan-primary);
+  border-left: 2px solid var(--cyan-primary);
+  opacity: 0.6;
+}
+
+/* 按钮故障效果 */
+.btn-glitch {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.btn-glitch:hover {
+  background: rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-glitch::after {
+  content: "ACCESSING...";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.4), transparent);
+  transition: 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.btn-glitch:active::after {
+  left: 100%;
+}
+
+/* 进度条动画 */
+.progress-bar-fill {
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, var(--cyan-dark), var(--cyan-primary));
+  box-shadow: 0 0 10px var(--cyan-primary);
+}
+
+/* 警报闪烁 */
+.alert-flash {
+  animation: alert-flash 1s infinite;
+}
+
+@keyframes alert-flash {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.1); }
+  50% { background-color: rgba(239, 68, 68, 0.3); }
+}
+
+/* 科技面板标题 */
+.panel-header {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), transparent);
+  border-left: 3px solid var(--cyan-primary);
+  padding: 4px 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 扫描线增强 - 优化 */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.5;
+}
+
+/* 数据流动画 - 优化性能版 */
+.data-flow {
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(6, 182, 212, 0.1) 20%, 
+    var(--cyan-primary) 80%, 
+    #fff 100%
+  );
+  width: 1px; /* 减细线条 */
+  height: 100px; /* 稍微缩短 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  /* 减少昂贵的滤镜开销 */
+  filter: none; 
+  box-shadow: 0 0 5px var(--cyan-primary);
+  animation: data-flow 5s linear infinite; 
+  will-change: transform, opacity; /* 强制开启 GPU 渲染层 */
+  transform: translateZ(0); /* 触发 3D 加速 */
+}
+
+@keyframes data-flow {
+  0% { transform: translateY(-200px) translateZ(0); opacity: 0; }
+  5% { opacity: var(--base-opacity, 0.6); }
+  95% { opacity: var(--base-opacity, 0.6); }
+  100% { transform: translateY(110vh) translateZ(0); opacity: 0; }
+}
+
+/* 蓝黑科技线晃动效果 */
+.tech-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-primary), transparent);
+  width: 100%;
+  opacity: 0.3;
+  filter: blur(1px);
+  animation: tech-shake 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tech-shake {
+  0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.2; }
+  50% { transform: translateY(2px) scaleX(1.05); opacity: 0.5; }
+}
+
+/* 呼吸灯效果 */
+.breathing {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; text-shadow: 0 0 5px var(--cyan-primary); }
+  50% { opacity: 1; text-shadow: 0 0 15px var(--cyan-primary); }
+}
+
+/* CRT 噪点效果遮罩 */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #050B14;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-dark);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-primary);
 }
